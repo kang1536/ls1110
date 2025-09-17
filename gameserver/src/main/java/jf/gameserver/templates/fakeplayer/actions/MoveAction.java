@@ -1,0 +1,31 @@
+package jf.gameserver.templates.fakeplayer.actions;
+
+import jf.gameserver.ai.FakeAI;
+import jf.gameserver.model.Player;
+
+/**
+ * @author Bonux
+**/
+public abstract class MoveAction extends AbstractAction
+{
+	public MoveAction(double chance)
+	{
+		super(chance);
+	}
+
+	@Override
+	public boolean checkCondition(FakeAI ai, boolean force)
+	{
+		Player player = ai.getActor();
+		if(player.isMovementDisabled())
+			return false;
+
+		if(!force)
+		{
+			if(player.isMoving)
+				return false;
+		}
+
+		return true;
+	}
+}
